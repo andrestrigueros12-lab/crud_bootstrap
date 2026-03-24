@@ -233,6 +233,10 @@
       document.getElementById('edicion-' + id).style.display = 'none';
     }
   </script>
+  {% set total = namespace(valor=0) %}
+   {% for p in productos %}
+    {% set total.valor = total.valor + (p.precio * p.cantidad) %}
+     {% endfor %} <tr class="table-primary fw-bold"> <td colspan="3">VALOR TOTAL DEL INVENTARIO</td> <td>${{ "%.2f" | format(total.valor) }}</td> <td></td> </tr>
 
 </body>
 </html>
